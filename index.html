@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Setup Screen -->
+        <section id="setup-screen" class="screen active">
+            <div class="logo">
+                <span class="logo-icon">&#9889;</span>
+                <h1>Quiz<span class="accent">Master</span></h1>
+                <p class="tagline">Test your knowledge across dozens of categories</p>
+            </div>
+
+            <div class="setup-form">
+                <div class="form-group">
+                    <label for="category-select">Category</label>
+                    <select id="category-select">
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty-select">Difficulty</label>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount-select">Number of Questions</label>
+                    <select id="amount-select">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                        <option value="20">20 Questions</option>
+                    </select>
+                </div>
+
+                <button id="start-btn" class="btn btn-primary">Start Quiz</button>
+            </div>
+
+            <div class="high-scores-link">
+                <button id="view-scores-btn" class="btn btn-ghost">View High Scores</button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span id="question-counter" class="question-counter">Question 1 / 10</span>
+                    <span id="quiz-category" class="quiz-category">General Knowledge</span>
+                </div>
+                <div class="timer-container">
+                    <svg class="timer-svg" viewBox="0 0 48 48">
+                        <circle class="timer-bg" cx="24" cy="24" r="20"/>
+                        <circle id="timer-circle" class="timer-fg" cx="24" cy="24" r="20"/>
+                    </svg>
+                    <span id="timer-text" class="timer-text">15</span>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div id="question-container" class="question-container">
+                <h2 id="question-text" class="question-text"></h2>
+                <div id="answers-container" class="answers-container"></div>
+            </div>
+
+            <div class="quiz-footer">
+                <span id="score-display" class="score-display">Score: 0</span>
+                <button id="next-btn" class="btn btn-primary btn-next" disabled>Next</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen">
+            <div class="results-header">
+                <span class="results-emoji" id="results-emoji">&#127942;</span>
+                <h2 id="results-title">Quiz Complete!</h2>
+                <p id="results-subtitle" class="results-subtitle"></p>
+            </div>
+
+            <div class="results-stats">
+                <div class="stat-card correct">
+                    <span class="stat-number" id="stat-correct">0</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-card wrong">
+                    <span class="stat-number" id="stat-wrong">0</span>
+                    <span class="stat-label">Wrong</span>
+                </div>
+                <div class="stat-card score">
+                    <span class="stat-number" id="stat-score">0%</span>
+                    <span class="stat-label">Score</span>
+                </div>
+            </div>
+
+            <div id="results-breakdown" class="results-breakdown"></div>
+
+            <div class="results-actions">
+                <button id="retry-btn" class="btn btn-primary">Play Again</button>
+                <button id="home-btn" class="btn btn-secondary">Change Settings</button>
+                <button id="results-scores-btn" class="btn btn-ghost">High Scores</button>
+            </div>
+        </section>
+
+        <!-- High Scores Screen -->
+        <section id="scores-screen" class="screen">
+            <h2 class="scores-title">&#127942; High Scores</h2>
+            <div id="scores-list" class="scores-list">
+                <p class="no-scores">No scores yet. Play a quiz!</p>
+            </div>
+            <div class="scores-actions">
+                <button id="scores-home-btn" class="btn btn-primary">Back to Home</button>
+                <button id="clear-scores-btn" class="btn btn-danger">Clear Scores</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
